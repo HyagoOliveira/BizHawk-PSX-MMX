@@ -13,9 +13,14 @@ public sealed class Shot : MainObject
 
     protected override string GetInGameName() => Game.GetShotObjectName(Id.Value);
 
-    protected override string GetProperties() =>
-        $"{Position} | {Speed}\n" +
-        $"{Animation}";
+    protected override string GetProperties()
+    {
+        var magnitude = System.Math.Sqrt(Speed.Value.GetSqrMagnitude());
+        return
+            $"{Position}\n" +
+            $"{Speed} | Mag: {magnitude}\n" +
+            $"{Animation}";
+    }
 
     protected override RectInt GetBounds()
     {
